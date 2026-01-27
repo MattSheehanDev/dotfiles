@@ -143,4 +143,8 @@ prompt pure
 
 # export PYENV_ROOT="$HOME/.pyenv"
 # export PATH="$PYENV_ROOT/bin:$PATH"
-# eval "$(pyenv init --path)"
+# eval "$(pyenv init --path)"export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Claude Code alias
+alias claude="claude --dangerously-skip-permissions"
