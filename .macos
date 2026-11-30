@@ -68,8 +68,17 @@ defaults write com.apple.dock autohide-time-modifier -float 0
 # Don’t show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 
-# Disable local Time Machine backups
-hash tmutil &> /dev/null && sudo tmutil disablelocal
+# Delete local Time Machine snapshots.
+# `tmutil disablelocal` was removed. macOS no longer has a switch to keep
+# local snapshots off, and `deletelocalsnapshots /` can also see OS update
+# snapshots, so delete only com.apple.TimeMachine snapshots by date.
+if hash tmutil &> /dev/null; then
+	tmutil listlocalsnapshots / 2>/dev/null \
+		| sed -n 's/.*com\.apple\.TimeMachine\.\([0-9-]*\)\.local/\1/p' \
+		| while read -r snapshot_date; do
+			sudo tmutil deletelocalsnapshots "$snapshot_date"
+		done
+fi
 
 # Show all processes in Activity Monitor
 defaults write com.apple.ActivityMonitor ShowCategory -int 0
