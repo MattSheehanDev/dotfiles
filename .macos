@@ -39,6 +39,9 @@ defaults write com.apple.dock workspaces-auto-swoosh -bool false
 # Don’t rearrange Spaces based on recent use
 defaults write com.apple.dock mru-spaces -bool false
 
+# Place the Dock on the left side of the screen
+defaults write com.apple.dock orientation -string "left"
+
 # Use scroll gesture with the Ctrl (^) modifier key to zoom
 defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
 defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144
